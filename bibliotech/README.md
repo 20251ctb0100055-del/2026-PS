@@ -117,5 +117,25 @@ java -cp ".:lib/" TelaLeitores
 
 O que ainda falta: registrar emprestimo e devolucao no banco (hoje eles so existem na memoria, na `TelaBiblioteca`) e os relatorios.
 
+
+## Empréstimos e Devoluções (Aula 49)
+
+O empréstimo e a devolução deixaram a memória e passaram a morar no banco de dados:
+
+| Camada | Arquivo | O que faz |
+|---|---|---|
+| tabela | `banco.sql` (tabela `emprestimos`) | liga `livros` e `leitores` via `FOREIGN KEY` e guarda retirada, prazo (7 dias) e devolução (`NULL` enquanto em aberto) |
+| modelo | `Emprestimo.java` | representa o empréstimo na memória e também o registro vindo do banco com `id` e `prazo` |
+| regra | `EmprestimoInvalidoException.java` | sinaliza quando uma das 4 regras de empréstimo é violada |
+| DAO | `EmprestimoDAO.java` | valida as 4 regras, grava o empréstimo, registra a devolução e consulta com `JOIN` |
+| janela | `TelaEmprestimos.java` | balcão de empréstimos e devoluções com filtro de registros em aberto |
+| teste | `TesteEmprestimos.java` | 12 verificações das regras, chaves estrangeiras, `JOIN`, prazo e devolução |
+
+Para conferir:
+sudo mariadb < banco.sql
+javac -cp ".:lib/" .java
+java -cp ".:lib/" TesteEmprestimos
+java -cp ".:lib/" TelaEmprestimos
+
 export DB_USER=bibliotech
 export DB_PASSWORD=SUA_SENHA_FORTE

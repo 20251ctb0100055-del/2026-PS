@@ -15,3 +15,14 @@ CREATE TABLE IF NOT EXISTS leitores (
     matricula VARCHAR(20) NOT NULL UNIQUE,
     limite_emprestimos INT NOT NULL DEFAULT 3
 );
+
+CREATE TABLE IF NOT EXISTS emprestimos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    livro_id INT NOT NULL,
+    leitor_id INT NOT NULL,
+    data_retirada DATE NOT NULL,
+    prazo DATE NOT NULL,
+    data_devolucao DATE NULL,
+    FOREIGN KEY (livro_id) REFERENCES livros(id),
+    FOREIGN KEY (leitor_id) REFERENCES leitores(id)
+);
