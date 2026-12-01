@@ -1,9 +1,9 @@
 /*
- * Disciplina: 2026-PS
- * Projeto   : bibliotech
- * Arquivo   : TelaLivros.java
- * Autor     : João Pedro Mauda
- * Descricao : Interface moderna do Catálogo BiblioTech com tratamento de exceções (Aula 46).
+- Disciplina: 2026-PS
+- Projeto   : bibliotech
+- Arquivo   : TelaLivros.java
+- Autor     : João Pedro Mauda
+- Descricao : Interface moderna do Catálogo BiblioTech com cadastro e tratamento de exceções (Aula 47).
  */
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -21,7 +21,7 @@ public class TelaLivros extends JFrame {
 
     private final LivroDAO dao = new LivroDAO();
     private final JPanel painelListaCards = new JPanel();
-    private final JTextField txtPesquisa = new JTextField(16);
+    private final JTextField txtPesquisa = new JTextField(14);
     private final JTextField txtBuscaId = new JTextField(4);
 
     // Paleta de Cores Moderna
@@ -30,13 +30,15 @@ public class TelaLivros extends JFrame {
     private static final Color COR_PRIMARIA = new Color(37, 99, 235);
     private static final Color COR_PRIMARIA_HOVER = new Color(29, 78, 216);
     private static final Color COR_SECUNDARIA = new Color(71, 85, 105);
+    private static final Color COR_SUCESSO = new Color(22, 163, 74);
+    private static final Color COR_SUCESSO_HOVER = new Color(21, 128, 61);
     private static final Color COR_CARD = Color.WHITE;
     private static final Color COR_CARD_HOVER = new Color(248, 250, 252);
     private static final Color COR_BORDA = new Color(226, 232, 240);
 
     public TelaLivros() {
         setTitle("Catálogo BiblioTech");
-        setSize(780, 700);
+        setSize(820, 700);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 
@@ -56,7 +58,7 @@ public class TelaLivros extends JFrame {
         lblTitulo.setFont(new Font("SansSerif", Font.BOLD, 24));
         lblTitulo.setForeground(Color.WHITE);
 
-        JLabel lblSubtitulo = new JLabel("Acervo digital • Pesquise por título, filtre por ID ou atualize capas");
+        JLabel lblSubtitulo = new JLabel("Acervo digital • Pesquise por título, filtre por ID, cadastre livros ou atualize capas");
         lblSubtitulo.setFont(new Font("SansSerif", Font.PLAIN, 13));
         lblSubtitulo.setForeground(new Color(148, 163, 184));
 
@@ -73,7 +75,7 @@ public class TelaLivros extends JFrame {
         painelConteudo.setBorder(new EmptyBorder(0, 24, 20, 24));
 
         // --- BARRA DE PESQUISA MODERNA ---
-        JPanel painelBusca = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 10));
+        JPanel painelBusca = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 10));
         painelBusca.setBackground(Color.WHITE);
         painelBusca.setBorder(BorderFactory.createCompoundBorder(
             BorderFactory.createLineBorder(COR_BORDA, 1, true),
@@ -100,16 +102,19 @@ public class TelaLivros extends JFrame {
         JButton btnLimpar = criarBotaoEstilizado("Todos", new Color(226, 232, 240), new Color(203, 213, 225));
         btnLimpar.setForeground(COR_HEADER);
 
+        JButton btnNovoLivro = criarBotaoEstilizado("Novo livro", COR_SUCESSO, COR_SUCESSO_HOVER);
+
         painelBusca.add(lblIconeBusca);
         painelBusca.add(txtPesquisa);
         painelBusca.add(btnPesquisar);
-        painelBusca.add(Box.createHorizontalStrut(4));
+        painelBusca.add(Box.createHorizontalStrut(2));
         painelBusca.add(separador);
-        painelBusca.add(Box.createHorizontalStrut(4));
+        painelBusca.add(Box.createHorizontalStrut(2));
         painelBusca.add(lblId);
         painelBusca.add(txtBuscaId);
         painelBusca.add(btnBuscarId);
         painelBusca.add(btnLimpar);
+        painelBusca.add(btnNovoLivro);
 
         painelConteudo.add(painelBusca, BorderLayout.NORTH);
 
@@ -135,8 +140,14 @@ public class TelaLivros extends JFrame {
             txtBuscaId.setText("");
             carregarTodosOsLivros();
         });
+        btnNovoLivro.addActionListener(e -> novoLivro());
 
         add(painelPrincipal);
+        carregarTodosOsLivros();
+    }
+
+    private void novoLivro() {
+        new TelaCadastroLivro(this).setVisible(true);
         carregarTodosOsLivros();
     }
 
@@ -187,20 +198,9 @@ public class TelaLivros extends JFrame {
         System.err.println(e.getMessage());
         e.printStackTrace();
 
-        painelListaCards.removeAll();
-        JPanel painelErro = new JPanel(new GridBagLayout());
-        painelErro.setBackground(COR_FUNDO);
-        JLabel lblErro = new JLabel("⚠️ Erro de conexão com o banco de dados MariaDB.");
-        lblErro.setFont(new Font("SansSerif", Font.BOLD, 15));
-        lblErro.setForeground(new Color(185, 28, 28));
-        painelErro.add(lblErro);
-        painelListaCards.add(painelErro);
-        painelListaCards.revalidate();
-        painelListaCards.repaint();
-
         JOptionPane.showMessageDialog(
             this,
-            "Não foi possível carregar os livros. Verifique a conexão com o MariaDB.",
+            "Não foi possível consultar o banco de dados. Verifique a conexão com o MariaDB.",
             "Erro de conexão",
             JOptionPane.ERROR_MESSAGE
         );

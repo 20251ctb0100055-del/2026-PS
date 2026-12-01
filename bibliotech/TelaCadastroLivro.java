@@ -1,9 +1,9 @@
 /*
- * Disciplina: 2026-PS
- * Projeto   : bibliotech
- * Arquivo   : TelaCadastroLivro.java
- * Autor     : João Pedro Mauda
- * Descricao : Interface de Cadastro de Livros com validação personalizada e tratamento de exceções (Aula 46).
+- Disciplina: 2026-PS
+- Projeto   : bibliotech
+- Arquivo   : TelaCadastroLivro.java
+- Autor     : João Pedro Mauda
+- Descricao : Interface de Cadastro de Livros com validação personalizada e tratamento de exceções (Aula 47).
  */
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -14,7 +14,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.List;
 
-public class TelaCadastroLivro extends JFrame {
+public class TelaCadastroLivro extends JDialog {
 
     private final LivroDAO dao = new LivroDAO();
     private final JTextField txtTitulo = new JTextField(22);
@@ -33,11 +33,15 @@ public class TelaCadastroLivro extends JFrame {
     private static final Color COR_BORDA = new Color(226, 232, 240);
 
     public TelaCadastroLivro() {
-        setTitle("BiblioTech - Cadastro de Livros");
+        this(null);
+    }
+
+    public TelaCadastroLivro(JFrame pai) {
+        super(pai, "BiblioTech - Cadastro de Livros", true);
         setSize(660, 470);
         setResizable(false);
-        setLocationRelativeTo(null);
-        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        setLocationRelativeTo(pai);
+        setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
 
         JPanel painelPrincipal = new JPanel(new BorderLayout());
         painelPrincipal.setBackground(COR_FUNDO);

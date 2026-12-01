@@ -97,12 +97,3 @@ Antes de rodar a aplicação, defina no terminal:
 ```bash
 export DB_USER=bibliotech
 export DB_PASSWORD=SUA_SENHA_FORTE
-
-## Como Executar os Testes
-Para compilar e executar o teste com o driver JDBC do MariaDB:
-
-```bash
-javac -cp ".:lib/*" Conexao.java LivroDAO.java TesteLivroDAO.java
-java -cp ".:lib/*" TesteLivroDAO
-
-## Como eu fiz o trabalho localmente, nao consegui testa-lo, por isso esta se os print's

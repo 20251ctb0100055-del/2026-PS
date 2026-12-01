@@ -45,14 +45,14 @@ public class TesteRequisitos {
                 !biblioteca.emprestar("Dom Casmurro", "2026011"));
         verificar("RF05 leitor no limite e recusado",
                 !biblioteca.emprestar("Capitaes da Areia", "2026010"));
-// RF04: devolucao de emprestimo.
+
+        // RF04: devolucao de emprestimo.
         verificar("RF04 devolucao de emprestimo ativo e aceita",
-                biblioteca.devolver("Dom Casmurro", "2026010"));
+                biblioteca.devolver("Dom Casmurro"));
         verificar("RF04 livro devolvido volta a ficar disponivel",
                 dom.estaDisponivel());
         verificar("RF04 segunda devolucao e recusada",
-                !biblioteca.devolver("Dom Casmurro", "2026010"));
-
+                !biblioteca.devolver("Dom Casmurro"));
 
         System.out.println();
         System.out.println(passaram + " passaram, " + falharam + " falharam.");
